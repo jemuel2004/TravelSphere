@@ -1,0 +1,42 @@
+# Render Blueprint for the TravelSphere API (backend/).  Render → New → Blueprint → choose this repository.
+# The website (frontend/) is deployed on Vercel – see vercel.json – and the database is on Neon.
+# Step-by-step guide: docs/deployment.md
+services:
+  - type: web
+    name: travelsphere-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    # Free instances have no pre-deploy step, so database migrations run at the end of the build.
+    buildCommand: npm ci --include=dev && npm run build -w backend && npm run db:migrate:prod -w backend
+    startCommand: npm start -w backend
+    # A check that does not touch the database, so Neon can scale to zero while nobody uses the system.
+    healthCheckPath: /api/health/live
+    # Only changes to the API start a new deploy (the website deploys on Vercel).
+    buildFilter:
+      paths:
+        - backend/**
+        - shared/**
+        - data/**
+        - package.json
+        - package-lock.json
+        - .node-version
+        - render.yaml
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Neon → your project → Connect → connection string (postgresql://…?sslmode=require).
+      - key: DATABASE_URL
+        sync: false
+      # The website's address on Vercel, e.g. https://travelsphere.vercel.app (several: separate them with commas).
+      - key: CORS_ORIGINS
+        sync: false
+      # Requests arrive through Vercel, which puts the visitor's address in X-Forwarded-For.
+      - key: TRUST_PROXY
+        value: all
+      - key: COOKIE_SAMESITE
+        value: lax
+      # The free plan's disk is wiped on every restart, so photos are kept in the database.
+      - key: UPLOAD_STORAGE
+        value: database

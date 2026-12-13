@@ -1,0 +1,3 @@
+# Netlify / Cloudflare Pages: every route of the single-page app is served by index.html.
+# Existing files (assets, icons, sw.js) are served as they are.
+/*    /index.html   200

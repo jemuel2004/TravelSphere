@@ -1,0 +1,48 @@
+{
+  "name": "@travelsphere/backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TravelSphere REST API – Express and PostgreSQL. Deployable on its own; serves JSON and uploaded photos only.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0 <25"
+  },
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/backend/src/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test tests/api.test.ts",
+    "db:create": "tsx src/db/cli.ts create",
+    "db:migrate": "tsx src/db/cli.ts migrate",
+    "db:seed": "tsx src/db/cli.ts seed",
+    "db:setup": "tsx src/db/cli.ts setup",
+    "db:status": "tsx src/db/cli.ts status",
+    "db:recompute": "tsx src/db/cli.ts recompute",
+    "db:admin-password": "tsx src/db/cli.ts admin-password",
+    "db:copy-to-cloud": "tsx src/db/cli.ts copy-to-cloud",
+    "db:import": "tsx src/db/cli.ts import",
+    "db:migrate:prod": "node dist/backend/src/db/cli.js migrate",
+    "db:seed:prod": "node dist/backend/src/db/cli.js seed",
+    "db:import:prod": "node dist/backend/src/db/cli.js import"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.3",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "sharp": "^0.35.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/compression": "^1.8.1",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.19.2",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3"
+  }
+}

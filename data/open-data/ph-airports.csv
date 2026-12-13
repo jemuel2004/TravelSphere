@@ -1,0 +1,47 @@
+name,kind,code,latitude,longitude,province,municipality,sourceRef
+El Nido Airport,airport,ENI,11.202399,119.416087,,El Nido,RPEN
+Subic Bay International Airport / Naval Air Station Cubi Point,airport,SFS,14.794833,120.271883,,Olongapo,RPLB
+Clark International Airport / Clark Air Base,airport,CRK,15.186,120.559998,,Mabalacat,RPLC
+Balesin Island Airport,airport,BSI,14.418624,122.03923,,Balesin,RPLE
+Laoag International Airport,airport,LAO,18.175089,120.531006,,Laoag City,RPLI
+Bicol International Airport,airport,DRP,13.111915,123.676829,,Legazpi,RPLK
+Ninoy Aquino International Airport,airport,MNL,14.5086,121.019997,,Manila,RPLL
+Palanan Community Airport,airport,,17.065667,122.427671,,Palanan,RPLN
+Cuyo Airport,airport,CYU,10.8581,121.069,,Cuyo,RPLO
+Itbayat Jorge Abad Airport,airport,,20.722521,121.809969,,Itbayat,RPLT
+Cotabato (Awang) Airport,airport,CBO,7.164753,124.209938,,Datu Odin Sinsuat,RPMC
+Francisco Bangoy International Airport,airport,DVO,7.12552,125.646004,,Davao,RPMD
+Bancasi Airport,airport,BXU,8.9515,125.4788,,Butuan,RPME
+Dipolog Airport,airport,DPL,8.601983,123.341875,,Dipolog,RPMG
+Camiguin Airport,airport,CGM,9.253894,124.709115,,Mambajao,RPMH
+Jolo Airport,airport,JOL,6.05367,121.011002,,Jolo,RPMJ
+Sanga Sanga Airport,airport,TWT,5.048196,119.743338,,Bongao,RPMN
+Labo Airport,airport,OZC,8.17851,123.842003,,Ozamiz,RPMO
+Pagadian Airport,airport,PAG,7.825632,123.459635,,Pagadian,RPMP
+General Santos International Airport,airport,GES,6.057208,125.096243,,General Santos,RPMR
+Surigao Airport,airport,SUG,9.755838325629998,125.480947495,,Surigao City,RPMS
+Laguindingan International Airport,airport,CGY,8.612203,124.456496,,Laguindingan,RPMY
+Zamboanga International Airport,airport,ZAM,6.92242,122.059998,,Zamboanga,RPMZ
+Siargao Airport,airport,IAO,9.8591,126.014,,Del Carmen,RPNS
+Bohol-Panglao International Airport,airport,TAG,9.573045,123.770143,,Panglao,RPSP
+San Vicente Airport,airport,SWL,10.524298,119.272899,,San Vicente,RPSV
+San Jose Airport,airport,SJI,12.361499786399998,121.04699707,,San Jose,RPUH
+Naga Airport,airport,WNP,13.58489990234375,123.2699966430664,,Naga,RPUN
+Basco Airport,airport,BSO,20.4513,121.980003,,Basco,RPUO
+Tuguegarao Airport,airport,TUG,17.6433676823,121.733150482,,Tuguegarao City,RPUT
+Virac Airport,airport,VRC,13.576399803161621,124.20600128173828,,Virac,RPUV
+Cauayan Airport,airport,CYZ,16.9298992157,121.752998352,,Cauayan City,RPUY
+Daniel Z. Romualdez Airport,airport,TAC,11.227761,125.027783,,Tacloban City,RPVA
+Bacolod-Silay International Airport,airport,BCD,10.776237,123.018879,,Bacolod City,RPVB
+Calbayog Airport,airport,CYP,12.072574,124.54508,,Calbayog City,RPVC
+Sibulan Airport,airport,DGT,9.334183,123.30191,,Dumaguete City,RPVD
+Godofredo P. Ramos Airport,airport,MPH,11.9245,121.954002,,Caticlan,RPVE
+Catarman National Airport,airport,CRM,12.50161,124.635258,,Catarman,RPVF
+Iloilo International Airport,airport,ILO,10.833017,122.493358,,Cabatuan,RPVI
+Moises R. Espinosa Airport,airport,MBT,12.369682,123.630095,,Masbate,RPVJ
+Kalibo International Airport,airport,KLO,11.6794,122.375999,,Kalibo,RPVK
+Mactan Cebu International Airport,airport,CEB,10.309261,123.97974,,Cebu City/Lapu-Lapu City,RPVM
+Puerto Princesa International Airport / PAF Antonio Bautista Air Base,airport,PPS,9.742044,118.75911,,Puerto Princesa,RPVP
+Roxas Airport,airport,RXS,11.597700119018555,122.75199890136719,,Roxas City,RPVR
+Tugdan Airport,airport,TBH,12.3109998703,122.084999084,,Tablas Island,RPVU
+Francisco B. Reyes (Busuanga) Airport,airport,USU,12.121865,120.100801,,Coron,RPVV

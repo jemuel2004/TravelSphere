@@ -1,0 +1,3 @@
+# Line endings: LF in the repository (Render and Vercel build on Linux); Windows checkouts may convert.
+* text=auto
+*.bat text eol=crlf

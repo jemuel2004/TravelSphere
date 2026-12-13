@@ -1,0 +1,1234 @@
+@import 'tailwindcss' source(none);
+@source '../';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+/* Short screens – mostly phones held sideways – where a column of map buttons would not fit. */
+@custom-variant short (@media (max-height: 28rem));
+
+/* ── Design tokens ─────────────────────────────────────────────────────────────
+   "Island postcard": warm sand paper and sea-washed navy ink, a sunset-coral accent, lagoon turquoise and sun
+   yellow as supporting colours. Display type is Fraunces (a soft, old-style serif – travel-magazine headlines), text
+   is Plus Jakarta Sans. Chart & map palettes are data colours, checked with the data-viz palette validator against
+   these surfaces in both modes (series = identity, seq = magnitude, status = state). Accessibility grades A–E are
+   ordered tiers, so they use one green hue in monotone lightness steps (in light mode the most accessible is the
+   darkest, in dark mode the brightest) and always carry their letter as well. */
+:root {
+  color-scheme: light;
+  --canvas: #fbf6ee;
+  --surface: #fffdf9;
+  --subtle: #f6efe4;
+  --hover: #f0e7d9;
+  --line: #ebe1d1;
+  --line-strong: #d9cab3;
+  --ink: #10263b;
+  --ink-2: #43566b;
+  --ink-3: #5d6d7e;
+  --accent: #c2410c;
+  --accent-hover: #a8380a;
+  --accent-ink: #b13a0d;
+  --accent-soft: #fde8dc;
+  --accent-line: #f5c4a8;
+  --on-accent: #ffffff;
+  --lagoon: #0e7490;
+  --lagoon-ink: #0b6177;
+  --lagoon-soft: #dff3f5;
+  --sun: #f3b13c;
+  --sun-soft: #fdf0d3;
+  --sun-ink: #8a5600;
+  /* The deep sea of the footer and the ticket stubs – the same in both modes. */
+  --navy: #0f2234;
+  --navy-2: #16324a;
+  --on-navy: #f4eee5;
+  --on-navy-2: #b9c6d3;
+  --danger: #c02f2f;
+  --danger-hover: #a82828;
+  --danger-ink: #b42323;
+  --danger-soft: #fbeceb;
+  --warning-ink: #8a5300;
+  --warning-soft: #fdf3dc;
+  --info-ink: #1c5cab;
+  --info-soft: #e8f1fc;
+  --success-ink: #006300;
+  --success-soft: #e6f4e6;
+  --ring: rgb(194 65 12 / 0.38);
+  --overlay: rgb(12 24 35 / 0.5);
+  --shadow-color: 74 48 22;
+  --chart-grid: #ebe1d1;
+  --chart-axis: #cdbfa8;
+  --series-1: #057d9f;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #b0549a;
+  /* Choropleth: one ocean-blue hue, light → deep. */
+  --seq-1: #7cb8d4;
+  --seq-2: #4f9cc0;
+  --seq-3: #2f7fa8;
+  --seq-4: #1d6189;
+  --seq-5: #12456a;
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+  /* Accessibility grades A (very accessible) … E (remote), "not graded", and the text drawn on each. */
+  --grade-a: #015636;
+  --grade-b: #04764c;
+  --grade-c: #109462;
+  --grade-d: #47ad7d;
+  --grade-e: #73c39a;
+  --grade-none: #8a9696;
+  --grade-a-ink: #ffffff;
+  --grade-b-ink: #ffffff;
+  --grade-c-ink: #04120b;
+  --grade-d-ink: #04120b;
+  --grade-e-ink: #04120b;
+  --grade-none-ink: #04120b;
+  /* Destination themes on the map. */
+  --theme-coast: #1f78d1;
+  --theme-nature: #1b9e6b;
+  --theme-culture: #b0549a;
+  --theme-city: #5b5bd6;
+  --theme-farm: #c98500;
+  --marker-ring: #ffffff;
+  /* Facilities and places on the map. */
+  --facility-air: #1f6fd1;
+  --facility-sea: #00a08a;
+  --facility-land: #7656c8;
+  --facility-health: #d03b3b;
+  --facility-safety: #3d4f9f;
+  --facility-info: #c2410c;
+  --place-stay: #a13d8f;
+  --place-food: #d4561c;
+  --place-money: #1d8a4e;
+  /* Admin Panel sidebar: a sand-coloured travel journal; the active module is a white page with a coral tab. */
+  --side-bg: #f4ecdf;
+  --side-bg-2: #efe3cf;
+  --side-fg: #10263b;
+  --side-muted: #4d5f73;
+  --side-label: #6e5d48;
+  --side-hover: rgb(16 38 59 / 0.055);
+  --side-active: #fffdf9;
+  --side-active-shadow: 0 1px 2px rgb(74 48 22 / 0.12), 0 6px 16px -8px rgb(74 48 22 / 0.35);
+  --side-border: rgb(16 38 59 / 0.1);
+  --side-accent: #c2410c;
+  /* The signed-in role on the sidebar – the same hues as the role badges. */
+  --side-role-admin: #9a4a07;
+  --side-role-officer: #1f5fae;
+  --side-role-assessor: #6d28d9;
+  --side-role: var(--side-accent);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0c1823;
+  --surface: #12212f;
+  --subtle: #0f1d29;
+  --hover: #1a2c3b;
+  --line: #223648;
+  --line-strong: #33506a;
+  --ink: #f4eee5;
+  --ink-2: #c5cdd5;
+  --ink-3: #95a4b3;
+  --accent: #c2410c;
+  --accent-hover: #ad3a0b;
+  --accent-ink: #ff9d6e;
+  --accent-soft: #3a1e12;
+  --accent-line: #6b3420;
+  --on-accent: #ffffff;
+  --lagoon: #0e7490;
+  --lagoon-ink: #5fd0e0;
+  --lagoon-soft: #0f2e38;
+  --sun: #f2b84b;
+  --sun-soft: #33280f;
+  --sun-ink: #f5c25b;
+  --navy: #08131c;
+  --navy-2: #0e2030;
+  --danger: #c43c3c;
+  --danger-hover: #d24a4a;
+  --danger-ink: #f08b8b;
+  --danger-soft: #3a1b1b;
+  --warning-ink: #f5c25b;
+  --warning-soft: #33280f;
+  --info-ink: #8fbcf3;
+  --info-soft: #152437;
+  --success-ink: #4cc38a;
+  --success-soft: #14301f;
+  --ring: rgb(255 157 110 / 0.45);
+  --overlay: rgb(0 0 0 / 0.6);
+  --shadow-color: 0 0 0;
+  --chart-grid: #223648;
+  --chart-axis: #33506a;
+  --series-1: #2397b3;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #c46aae;
+  --seq-1: #236a8f;
+  --seq-2: #2f86ad;
+  --seq-3: #4ea3c8;
+  --seq-4: #7fc0dd;
+  --seq-5: #b5dcec;
+  --grade-a: #95e6bb;
+  --grade-b: #67cc9a;
+  --grade-c: #3db07c;
+  --grade-d: #269364;
+  --grade-e: #1f744f;
+  --grade-none: #6f7d7d;
+  --grade-a-ink: #04120b;
+  --grade-b-ink: #04120b;
+  --grade-c-ink: #04120b;
+  --grade-d-ink: #04120b;
+  --grade-e-ink: #ffffff;
+  --grade-none-ink: #04120b;
+  --theme-coast: #3d8fe6;
+  --theme-nature: #26b47e;
+  --theme-culture: #c46aae;
+  --theme-city: #7373e8;
+  --theme-farm: #c98500;
+  --marker-ring: #12212f;
+  --facility-air: #5b9cf0;
+  --facility-sea: #1fb39c;
+  --facility-land: #9a83ea;
+  --facility-health: #e25d5d;
+  --facility-safety: #7f8fe0;
+  --facility-info: #e0743a;
+  --place-stay: #c862b4;
+  --place-food: #df7036;
+  --place-money: #2fae72;
+  --side-bg: #0a141d;
+  --side-bg-2: #0e1b27;
+  --side-fg: #f4eee5;
+  --side-muted: #a5b2bf;
+  --side-label: #7d8d9c;
+  --side-hover: rgb(255 255 255 / 0.05);
+  --side-active: rgb(255 255 255 / 0.08);
+  --side-active-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --side-border: rgb(255 255 255 / 0.07);
+  --side-accent: #ff9d6e;
+  --side-role-admin: #f2b84b;
+  --side-role-officer: #7ab8f5;
+  --side-role-assessor: #c3a6f5;
+}
+
+[data-side-role='admin'] {
+  --side-role: var(--side-role-admin);
+}
+[data-side-role='officer'] {
+  --side-role: var(--side-role-officer);
+}
+[data-side-role='assessor'] {
+  --side-role: var(--side-role-assessor);
+}
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI Variable Text', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --breakpoint-xs: 30rem;
+  --animate-fade-in: fade-in 160ms ease-out both;
+  --animate-rise: rise 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-scale-in: scale-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-slide-in-left: slide-in-left 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-slide-up: slide-up 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.5s linear infinite;
+  /* Motion for content changes – short and calm, like production dashboards. */
+  /* `backwards` (not `both`): once finished, the element's own transforms (e.g. hover lifts) apply again. */
+  --animate-page: page-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-enter: enter 280ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-exit: exit 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  --animate-pop: pop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  --animate-shake: shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  --animate-highlight: highlight 1.8s ease-out backwards;
+  --animate-intro: intro 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  --animate-check: check-draw 380ms cubic-bezier(0.65, 0, 0.35, 1) 60ms both;
+  --animate-drift: drift 60s ease-in-out infinite alternate;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.97) translateY(4px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes slide-in-left {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes slide-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+  }
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(8px) scale(0.99); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes exit {
+    to { opacity: 0; transform: translateX(-14px) scale(0.98); }
+  }
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(0.82); }
+    60% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(3px); }
+    30%, 50%, 70% { transform: translateX(-6px); }
+    40%, 60% { transform: translateX(6px); }
+  }
+  @keyframes highlight {
+    from { background-color: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+    to { background-color: transparent; box-shadow: inset 3px 0 0 transparent; }
+  }
+  @keyframes intro {
+    from { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pulse-ring {
+    0% { opacity: 0.55; transform: scale(0.6); }
+    100% { opacity: 0; transform: scale(2.8); }
+  }
+  @keyframes check-draw {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes drift {
+    from { transform: translate3d(-1.5%, -1%, 0) scale(1.04) rotate(-0.6deg); }
+    to { transform: translate3d(1.5%, 1.2%, 0) scale(1.08) rotate(0.8deg); }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes toast-out {
+    to { opacity: 0; transform: translateX(24px) scale(0.96); }
+  }
+  @keyframes toast-progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-soft: var(--warning-soft);
+  --color-info-ink: var(--info-ink);
+  --color-info-soft: var(--info-soft);
+  --color-success-ink: var(--success-ink);
+  --color-success-soft: var(--success-soft);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-5: var(--series-5);
+  --color-status-good: var(--status-good);
+  --color-status-warning: var(--status-warning);
+  --color-status-serious: var(--status-serious);
+  --color-status-critical: var(--status-critical);
+  --color-lagoon: var(--lagoon);
+  --color-lagoon-ink: var(--lagoon-ink);
+  --color-lagoon-soft: var(--lagoon-soft);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-on-navy: var(--on-navy);
+  --color-on-navy-2: var(--on-navy-2);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-sun-ink: var(--sun-ink);
+  --color-grade-a: var(--grade-a);
+  --color-grade-b: var(--grade-b);
+  --color-grade-c: var(--grade-c);
+  --color-grade-d: var(--grade-d);
+  --color-grade-e: var(--grade-e);
+  --color-grade-none: var(--grade-none);
+  --color-theme-coast: var(--theme-coast);
+  --color-theme-nature: var(--theme-nature);
+  --color-theme-culture: var(--theme-culture);
+  --color-theme-city: var(--theme-city);
+  --color-theme-farm: var(--theme-farm);
+  --shadow-xs: 0 1px 2px rgb(var(--shadow-color) / 0.07);
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.07), 0 2px 6px -2px rgb(var(--shadow-color) / 0.08);
+  --shadow-md: 0 6px 18px -6px rgb(var(--shadow-color) / 0.18), 0 2px 5px -2px rgb(var(--shadow-color) / 0.08);
+  --shadow-lg: 0 24px 48px -18px rgb(var(--shadow-color) / 0.34), 0 8px 18px -8px rgb(var(--shadow-color) / 0.14);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-gutter: stable;
+  }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.012em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  /* Titles in the display serif; small upper-case labels stay in the text face. */
+  h1, h2 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.008em;
+  }
+  h1.uppercase, h2.uppercase, h3.uppercase {
+    font-family: var(--font-sans);
+  }
+  p {
+    text-wrap: pretty;
+  }
+  input, textarea, select, button {
+    font: inherit;
+  }
+  /* Two quick taps on a control (the map's + button, a list of chips) never zoom the page; pinch-zoom still works. */
+  a, button, input, select, textarea, label, summary, [role='button'] {
+    touch-action: manipulation;
+  }
+  input[type='number']::-webkit-inner-spin-button {
+    opacity: 0.4;
+  }
+  /* Password fields have their own show/hide button (PasswordInput); Edge would add a second eye. */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  dialog {
+    color: var(--ink);
+  }
+  dialog::backdrop {
+    background: var(--overlay);
+  }
+  /* Grid items default to min-width:auto, so truncated (nowrap) text would widen a column beyond the
+     viewport on phones. Zero-specificity so explicit utilities still win. */
+  :where(.grid) > * {
+    min-width: 0;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/* ── Touch screens ─────────────────────────────────────────────────────────────
+   iOS Safari zooms the whole page into a text field whose text is smaller than 16px as soon as it is tapped, and the
+   page stays zoomed afterwards: the map's buttons and panels end up off screen or under each other. On touch screens
+   every field therefore shows 16px text. Pinch-zoom stays available (the viewport never disables it). Unlayered, so
+   it outranks the text-size utilities of the components. */
+@media (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'], [type='button'], [type='submit'], [type='reset'], [type='image']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Motion ────────────────────────────────────────────────────────────────── */
+/* Scroll reveal (components/ui/Reveal): content eases in as it enters the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 22px), 0) scale(var(--reveal-scale, 1));
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-revealed] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Dialogs and drawers animate in and out (native <dialog>; browsers without @starting-style simply skip it). */
+.dialog-modal,
+.dialog-drawer-left,
+.dialog-drawer-bottom {
+  transition:
+    opacity 0.2s ease,
+    transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 0.26s allow-discrete,
+    display 0.26s allow-discrete;
+}
+.dialog-modal {
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+}
+.dialog-drawer-left {
+  transform: translateX(-100%);
+}
+.dialog-drawer-bottom {
+  transform: translateY(100%);
+}
+.dialog-modal[open],
+.dialog-drawer-left[open],
+.dialog-drawer-bottom[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .dialog-modal[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  .dialog-drawer-left[open] {
+    transform: translateX(-100%);
+  }
+  .dialog-drawer-bottom[open] {
+    transform: translateY(100%);
+  }
+}
+.dialog-modal::backdrop,
+.dialog-drawer-left::backdrop,
+.dialog-drawer-bottom::backdrop {
+  animation: none;
+  background-color: transparent;
+  backdrop-filter: blur(0);
+  transition:
+    background-color 0.26s ease,
+    backdrop-filter 0.26s ease,
+    overlay 0.26s allow-discrete,
+    display 0.26s allow-discrete;
+}
+.dialog-modal[open]::backdrop,
+.dialog-drawer-left[open]::backdrop,
+.dialog-drawer-bottom[open]::backdrop {
+  background-color: var(--overlay);
+  backdrop-filter: blur(3px);
+}
+@starting-style {
+  .dialog-modal[open]::backdrop,
+  .dialog-drawer-left[open]::backdrop,
+  .dialog-drawer-bottom[open]::backdrop {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+  }
+}
+
+/* Toasts: slide in, show the time left, slide out. Hovering pauses them. */
+.toast {
+  animation: toast-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.toast[data-leaving] {
+  animation: toast-out 0.2s ease-in forwards;
+}
+.toast-progress {
+  transform-origin: left;
+  animation: toast-progress var(--toast-duration, 4500ms) linear forwards;
+}
+.toast:hover .toast-progress {
+  animation-play-state: paused;
+}
+
+/* Skeleton loading: a soft light sweep. */
+.skeleton {
+  background: linear-gradient(90deg, var(--hover) 0%, var(--hover) 35%, var(--subtle) 50%, var(--hover) 65%, var(--hover) 100%);
+  background-size: 250% 100%;
+}
+
+/* Theme switch: the new theme grows out of the toggle (lib/theme.ts). */
+:root[data-theme-switching]::view-transition-old(root),
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-theme-switching]::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Rows and cards that are being removed fade out before they leave the list. */
+[data-exiting] {
+  pointer-events: none;
+}
+
+/* Numbers that align in columns (tables, axis ticks). */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Markdown content (articles) */
+.prose-ts {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.prose-ts > * + * {
+  margin-top: 0.9em;
+}
+.prose-ts h2 {
+  font-size: 1.3rem;
+  font-weight: 650;
+  margin-top: 1.8em;
+}
+.prose-ts h3 {
+  font-size: 1.08rem;
+  font-weight: 650;
+  margin-top: 1.4em;
+}
+.prose-ts ul, .prose-ts ol {
+  padding-left: 1.4em;
+}
+.prose-ts ul {
+  list-style: disc;
+}
+.prose-ts ol {
+  list-style: decimal;
+}
+.prose-ts li + li {
+  margin-top: 0.35em;
+}
+.prose-ts a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-ts strong {
+  font-weight: 650;
+}
+.prose-ts blockquote {
+  border-left: 3px solid var(--accent-line);
+  padding-left: 1em;
+  color: var(--ink-2);
+}
+.prose-ts code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--subtle);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+/* ── Leaflet theming ───────────────────────────────────────────────────────── */
+.leaflet-container {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  background: var(--subtle);
+  outline: none;
+}
+.leaflet-container a {
+  color: var(--accent-ink);
+}
+.leaflet-bar {
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow-md) !important;
+  overflow: hidden;
+}
+.leaflet-bar a {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-bottom-color: var(--line) !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  font-size: 18px !important;
+}
+.leaflet-bar a:hover {
+  background: var(--hover) !important;
+}
+/* Zoom buttons big enough for a finger. */
+@media (pointer: coarse) {
+  .leaflet-bar a {
+    width: 40px !important;
+    height: 40px !important;
+    line-height: 40px !important;
+  }
+}
+.leaflet-bar a.leaflet-disabled {
+  color: var(--ink-3) !important;
+  opacity: 0.5;
+}
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--surface) 82%, transparent) !important;
+  color: var(--ink-2) !important;
+  font-size: 10.5px !important;
+  border-top-left-radius: 6px;
+  backdrop-filter: blur(4px);
+}
+.leaflet-control-scale-line {
+  background: color-mix(in srgb, var(--surface) 80%, transparent) !important;
+  border-color: var(--ink-2) !important;
+  color: var(--ink) !important;
+}
+.leaflet-tooltip {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  padding: 6px 9px;
+  font-size: 12.5px;
+}
+.leaflet-tooltip-top::before {
+  border-top-color: var(--surface);
+}
+.leaflet-tooltip-bottom::before {
+  border-bottom-color: var(--surface);
+}
+.leaflet-tooltip-left::before {
+  border-left-color: var(--surface);
+}
+.leaflet-tooltip-right::before {
+  border-right-color: var(--surface);
+}
+/* Dark mode: OpenStreetMap tiles are inverted into a dark map (labels stay legible); imagery is dimmed. */
+[data-theme='dark'] .leaflet-tile-pane .basemap-osm {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.86) saturate(0.55);
+}
+[data-theme='dark'] .leaflet-tile-pane .basemap-imagery {
+  filter: brightness(0.8) contrast(1.05);
+}
+
+
+/*
+ * Destination markers: a map pin (a drop with its point on the place) in the colour of the destination's theme
+ * (coast, nature, culture, city, farm) – or of its accessibility grade when the map is coloured by accessibility –
+ * with the category symbol inside and a white ring and shadow so it stands out on every base map. Dashed = provisional
+ * grade, faded and dotted = not published (staff only), small heart = saved by the signed-in visitor, small badge =
+ * features for PWD. The icon box is 30×38 px with the point at (15, 36).
+ */
+.dest-pin {
+  display: block;
+}
+.dest-marker {
+  --pin: var(--accent);
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 38px;
+  transform-origin: 50% 36px;
+  transition: transform 160ms cubic-bezier(0.3, 0.7, 0.4, 1.3);
+}
+.dest-drop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--pin);
+  box-shadow: 0 0 0 2.5px #fff, -2px 3px 7px rgb(0 0 0 / 0.32);
+}
+.dest-glyph {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--pin-ink, #fff);
+}
+/* Coloured by accessibility, a pin shows its grade letter – the colour is never the only cue. */
+.dest-marker .dest-grade {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+.dest-glyph svg {
+  width: 15px;
+  height: 15px;
+}
+.dest-marker.is-provisional .dest-drop {
+  outline: 2px dashed var(--pin);
+  outline-offset: 2px;
+}
+.dest-marker.is-unpublished {
+  opacity: 0.6;
+}
+.dest-marker.is-unpublished .dest-drop {
+  outline: 2px dotted var(--ink-3);
+  outline-offset: 2px;
+}
+.dest-marker .dest-flag {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 0 0 1.5px #fff;
+}
+.dest-marker .dest-flag svg {
+  width: 8px;
+  height: 8px;
+}
+.dest-marker .dest-flag.is-favorite {
+  background: #e0445a;
+}
+.dest-marker .dest-flag.is-pwd {
+  top: 18px;
+  right: -7px;
+  background: #1f6fd1;
+}
+.dest-pin:hover .dest-marker {
+  transform: scale(1.14) translateY(-1px);
+}
+.dest-pin.is-selected .dest-marker {
+  transform: scale(1.3);
+}
+.dest-pin.is-selected .dest-drop {
+  box-shadow: 0 0 0 2.5px #fff, 0 0 0 5.5px var(--accent), -2px 4px 10px rgb(0 0 0 / 0.42);
+}
+/* A ring that spreads on the ground under the selected destination, so it is easy to find on the map. */
+.dest-pin.is-selected::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 30px;
+  width: 24px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2.5px solid var(--accent);
+  animation: dest-pulse 1.6s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes dest-pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.95;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+/* A group of destinations: a round "stamp" with the count – tap it to see them. */
+.dest-cluster {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 7px color-mix(in srgb, var(--accent) 26%, transparent), 0 4px 12px rgb(0 0 0 / 0.32);
+  position: relative;
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+.dest-cluster::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  border: 1.5px dashed rgb(255 255 255 / 0.7);
+}
+.dest-cluster:hover {
+  transform: scale(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dest-pin.is-selected::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+/* Facilities (airports, ports, terminals, hospitals …): small rounded squares, so they never look like destinations. */
+.facility-pin {
+  --pin: var(--facility-safety);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--pin);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--pin) 45%, var(--surface)), var(--shadow-md);
+}
+.facility-pin svg {
+  width: 13px;
+  height: 13px;
+}
+.facility-pin[data-kind='airport'] {
+  --pin: var(--facility-air);
+}
+.facility-pin[data-kind='seaport'] {
+  --pin: var(--facility-sea);
+}
+.facility-pin[data-kind='terminal'] {
+  --pin: var(--facility-land);
+}
+.facility-pin[data-kind='hospital'] {
+  --pin: var(--facility-health);
+}
+.facility-pin[data-kind='police'] {
+  --pin: var(--facility-safety);
+}
+.facility-pin[data-kind='tourist_center'] {
+  --pin: var(--facility-info);
+}
+/* Places to stay, eat and get cash: small round symbols in the colour of their group. */
+.place-pin {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--pin, var(--place-stay));
+  color: #fff;
+  box-shadow: 0 0 0 1.5px #fff, var(--shadow-md);
+}
+.place-pin[data-group='stay'] {
+  --pin: var(--place-stay);
+}
+.place-pin[data-group='food'] {
+  --pin: var(--place-food);
+}
+.place-pin[data-group='money'] {
+  --pin: var(--place-money);
+}
+.place-pin svg {
+  width: 12px;
+  height: 12px;
+}
+/* Counts of places on a grid when the view holds too many to show one by one. */
+.place-count {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pin) 88%, transparent);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px #fff, var(--shadow-md);
+  cursor: pointer;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+.leaflet-popup-tip {
+  background: var(--surface);
+}
+.place-popup-wrap .leaflet-popup-content {
+  margin: 12px 14px;
+}
+.place-popup {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.place-popup-kind {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.place-popup-name {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.place-popup-source {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+/* Numbered stops of a trip. */
+.trip-stop {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2.5px #fff, 0 2px 6px rgb(0 0 0 / 0.38);
+}
+.trip-stop.is-facility {
+  border-radius: 8px;
+  background: var(--facility-air);
+}
+.pick-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--marker-ring), var(--shadow-md);
+}
+.pick-pin::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 999px;
+  background: var(--marker-ring);
+}
+.user-location {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #2a78d6;
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 9px rgb(42 120 214 / 0.25);
+}
+.draw-vertex {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+}
+
+/* ── Travel motifs ─────────────────────────────────────────────────────────────
+   Small pieces that make the site feel like a travel journal: postcards, passport stamps, boarding passes,
+   luggage tags, dashed flight paths and waves.
+   In the components layer, so utilities (position, colours, size) can still adjust them. */
+@layer components {
+  /* Paper: a faint dot grain on sand-coloured sections. */
+  .paper {
+    background-color: var(--canvas);
+    background-image: radial-gradient(rgb(var(--shadow-color) / 0.07) 1px, transparent 1.2px);
+    background-size: 18px 18px;
+  }
+  [data-theme='dark'] .paper {
+    background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1.2px);
+  }
+
+  /* Passport stamp: a round, slightly tilted stamp with a dashed inner ring. */
+  .stamp {
+    --stamp: var(--accent);
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--stamp);
+    border: 2px solid currentColor;
+    transform: rotate(-9deg);
+  }
+  .stamp::before {
+    content: '';
+    position: absolute;
+    inset: 2.5px;
+    border-radius: inherit;
+    border: 1.5px dashed currentColor;
+    opacity: 0.75;
+  }
+
+  /* Boarding pass / ticket: notches cut into both sides at --notch-at, a dashed tear line between the parts. */
+  .ticket {
+    --notch: 11px;
+    --notch-at: 50%;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 var(--notch-at), transparent 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% var(--notch-at), transparent 98%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 0 var(--notch-at), transparent 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% var(--notch-at), transparent 98%, #000) right / 51% 100% no-repeat;
+  }
+  .ticket-tear {
+    border-top: 2px dashed var(--line-strong);
+  }
+
+  /* Admission ticket: a stub on the left, torn off at --stub (notches in the top and bottom edge). */
+  .ticket-stub {
+    --notch: 8px;
+    --stub: 5.25rem;
+    position: relative;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at var(--stub) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at var(--stub) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at var(--stub) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at var(--stub) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  /* The outline of the notches (the mask cuts the card's own border away there). */
+  .ticket-stub::after {
+    --ring: transparent calc(var(--notch) - 0.5px), var(--line-strong) var(--notch) calc(var(--notch) + 0.75px), transparent calc(var(--notch) + 1.25px);
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--stub) 0, var(--ring)), radial-gradient(circle at var(--stub) 100%, var(--ring));
+  }
+
+  /* Luggage tag: a label with a punched hole on the left. */
+  .tag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.18rem 0.6rem 0.18rem 1.05rem;
+    border-radius: 4px 999px 999px 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .tag::before {
+    content: '';
+    position: absolute;
+    left: 0.38rem;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  }
+
+  /* A dashed flight path that moves (decoration). */
+  .flight-path {
+    stroke-dasharray: 2 9;
+    stroke-linecap: round;
+    animation: flight-dash 1.6s linear infinite;
+  }
+  @keyframes flight-dash {
+    to {
+      stroke-dashoffset: -22;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flight-path {
+      animation: none;
+    }
+  }
+
+  /* Postcard photo: a white border and a soft tilt that straightens on hover. */
+  .postcard-photo {
+    background: #fffdf9;
+    padding: 7px 7px 26px;
+    border-radius: 6px;
+    box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.12);
+    transform: rotate(var(--tilt, -3deg));
+    transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .postcard-photo:hover {
+    transform: rotate(0deg) scale(1.03);
+  }
+  [data-theme='dark'] .postcard-photo {
+    background: #f1e9dc;
+  }
+}
+
+/* ── Print ─────────────────────────────────────────────────────────────────── */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  [data-app-shell],
+  [data-app-shell] > div,
+  #main {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .print-plain {
+    box-shadow: none !important;
+    border-color: #cccccc !important;
+    background: #ffffff !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
+.print-only {
+  display: none;
+}

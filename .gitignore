@@ -1,0 +1,29 @@
+# Dependencies & builds
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets (each app keeps its own .env; only the examples are committed)
+.env
+.env.*
+!.env.example
+
+# Runtime data
+uploads/
+logs/
+*.log
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Test artifacts
+**/tests/.artifacts/
+
+# Open-data build downloads (npm run data:build)
+data/.cache/
