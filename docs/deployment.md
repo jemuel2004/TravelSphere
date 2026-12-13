@@ -112,7 +112,8 @@ Before you start:
 1. In Vercel, click **Add New → Project** and import the TravelSphere repository.
 2. Leave every setting as it is. **Root Directory** stays `./`, and the build settings come from `vercel.json`. No
    environment variables are needed: `VITE_API_URL` stays empty because the API is reached through the website's own
-   address.
+   address. If Vercel chose `frontend` as the Root Directory, the build fails with `No workspaces found:
+   --workspace=frontend`: clear it under **Settings → Build and Deployment → Root Directory**, save, and redeploy.
 3. Click **Deploy**. When it finishes, open the address Vercel shows (for example `https://travelsphere.vercel.app`).
 4. Open the project's **Settings → Build and Deployment → Node.js Version** and choose **24.x**, the version the API
    runs on Render (`.node-version`).
