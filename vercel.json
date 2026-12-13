@@ -5,8 +5,8 @@
   "buildCommand": "unset npm_config_cache_dir NPM_CONFIG_CACHE_DIR; npm run build -w frontend",
   "outputDirectory": "frontend/dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://travelsphere-api.onrender.com/api/:path*" },
-    { "source": "/uploads/:path*", "destination": "https://travelsphere-api.onrender.com/uploads/:path*" },
+    { "source": "/api/:path*", "destination": "https://travelsphere-api-grua.onrender.com/api/:path*" },
+    { "source": "/uploads/:path*", "destination": "https://travelsphere-api-grua.onrender.com/uploads/:path*" },
     { "source": "/((?!api/|uploads/|assets/).*)", "destination": "/index.html" }
   ],
   "headers": [
