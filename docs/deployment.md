@@ -48,7 +48,8 @@ Before you start:
 3. Fill the database. Choose one of these:
 
    **a. Start fresh** (recommended for a new installation). This creates the tables, loads the open data (about
-   70,000 records; the destination photos are downloaded too, so allow a few minutes) and adds a first administrator:
+   70,000 records) and adds a first administrator. Allow about 20 minutes: most of it goes on downloading the
+   destination photos, which Wikimedia hands out slowly.
 
    ```powershell
    $env:DATABASE_URL = '<the connection string>'
@@ -61,7 +62,9 @@ Before you start:
 
    The administrator's password is printed **once**, so store it safely and change it after signing in. Keep the
    `UPLOAD_STORAGE` line: without it the photos are saved on this computer (as `backend/.env` says), where the API on
-   Render cannot reach them.
+   Render cannot reach them. If the seed stops before the end (the computer sleeps, the window is closed), run the
+   same lines again: each step skips what is already there, and only the missing photos are downloaded. If you lost
+   the password, set `$env:DATABASE_URL` again and run `npm run db:admin-password`.
 
    **b. Copy everything from this computer.** Use this when you have already added your own content locally. It
    copies accounts, destinations, facilities, assessments, reviews, trips, map layers, guides, events, every photo,

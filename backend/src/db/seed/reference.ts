@@ -262,6 +262,9 @@ interface OpenDataImport {
   publish?: boolean;
 }
 
+/** Wikimedia limits how fast its photos can be fetched, so the first seed spends most of its time on them. */
+const PHOTO_TIME = 'about 15 minutes';
+
 /** In this order: the facility network first, so destinations are scored against it as they arrive. */
 const OPEN_DATA_IMPORTS: OpenDataImport[] = [
   { file: 'ph-airports.csv', dataset: 'facilities', source: 'ourairports', label: 'airports (OurAirports)' },
@@ -289,18 +292,29 @@ async function seedOpenData(adminId: number, log: Log): Promise<void> {
       log(`  → ${item.label}: skipped, ${item.file} not found`);
       continue;
     }
-    if (await maybeOne(`SELECT 1 FROM import_jobs WHERE file_name = $1 AND status = 'completed'`, [item.file])) {
-      log(`  → ${item.label}: already imported`);
-      continue;
+    const photos = item.dataset === 'destinations' && config.seed.photos;
+    const done = await maybeOne<{ id: number; phase: string | null }>(
+      `SELECT id, phase FROM import_jobs WHERE file_name = $1 AND status = 'completed' ORDER BY id DESC LIMIT 1`,
+      [item.file],
+    );
+    // The photos are downloaded after the import is saved: if a seed was stopped during the download, running it
+    // again fetches only the missing photos (the records are left as they are).
+    const resume = photos && !!done?.phase?.startsWith('Downloading photos');
+    if (done) {
+      if (!resume) {
+        log(`  → ${item.label}: already imported`);
+        continue;
+      }
+      await query('UPDATE import_jobs SET phase = NULL WHERE id = $1', [done.id]);
     }
     const started = Date.now();
-    const photos = item.dataset === 'destinations' && config.seed.photos;
-    if (photos) log('    (downloading one photo per destination from Wikimedia Commons – a few minutes; SEED_PHOTOS=false skips them)');
+    if (resume) log('    (downloading the destination photos that are still missing from Wikimedia Commons)');
+    else if (photos) log(`    (downloading one photo per destination from Wikimedia Commons – ${PHOTO_TIME}; SEED_PHOTOS=false skips them)`);
     const r = await importFile({
       dataset: item.dataset,
       file,
       mapping: columnMapping(item.dataset),
-      options: { source: item.source, publish: !!item.publish, onDuplicate: 'update', fetchPhotos: photos },
+      options: { source: item.source, publish: !!item.publish, onDuplicate: resume ? 'skip' : 'update', fetchPhotos: photos },
       actor: { id: adminId, role: 'admin' },
     });
     if (r.status !== 'completed') throw new Error(`Importing ${item.file} did not complete: ${r.message ?? r.status}`);

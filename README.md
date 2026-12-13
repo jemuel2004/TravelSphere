@@ -82,9 +82,9 @@ Double-click **`Start TravelSphere.bat`**. The first time, it:
 
 1. installs the packages;
 2. creates `backend/.env` and asks for the password of your PostgreSQL user (the one you use in pgAdmin 4);
-3. creates the `travelsphere` database and its tables, loads the open data (a few minutes the first time: about
-   70,000 records, and the destination photos are downloaded), and prints the **administrator's email and a generated
-   password, shown only once**.
+3. creates the `travelsphere` database and its tables, loads the open data (about 70,000 records and the destination
+   photos: allow about 15 minutes the first time, as Wikimedia hands out photos slowly), and prints the
+   **administrator's email and a generated password, shown only once**.
 
 After that, it applies any new database updates, starts the API and the website, and opens
 <http://localhost:5173>. Keep the window open while you use TravelSphere; close it, or double-click
