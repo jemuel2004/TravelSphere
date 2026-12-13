@@ -52,13 +52,16 @@ Before you start:
 
    ```powershell
    $env:DATABASE_URL = '<the connection string>'
+   $env:UPLOAD_STORAGE = 'database'   # the photos go into Neon, where the API on Render reads them
    $env:SEED_ADMIN_EMAIL = '<the administrator''s real email>'   # optional, default admin@travelsphere.local
    npm run db:migrate
    npm run db:seed
-   Remove-Item Env:DATABASE_URL, Env:SEED_ADMIN_EMAIL -ErrorAction SilentlyContinue
+   Remove-Item Env:DATABASE_URL, Env:UPLOAD_STORAGE, Env:SEED_ADMIN_EMAIL -ErrorAction SilentlyContinue
    ```
 
-   The administrator's password is printed **once**, so store it safely and change it after signing in.
+   The administrator's password is printed **once**, so store it safely and change it after signing in. Keep the
+   `UPLOAD_STORAGE` line: without it the photos are saved on this computer (as `backend/.env` says), where the API on
+   Render cannot reach them.
 
    **b. Copy everything from this computer.** Use this when you have already added your own content locally. It
    copies accounts, destinations, facilities, assessments, reviews, trips, map layers, guides, events, every photo,
